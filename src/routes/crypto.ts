@@ -13,6 +13,8 @@ export const cryptoRoutes = new Hono()
 // GET /crypto/:ticker
 // GET /crypto/:ticker/:currencyOrDate
 // GET /crypto/:ticker/:currency/:date
+// GET /crypto/:ticker/:dateFrom..:dateTo
+// GET /crypto/:ticker/:currency/:dateFrom..:dateTo
 cryptoRoutes.get('/:ticker/:currencyOrDate?/:date?', async (context) => {
   const { ticker: symbol, currencyOrDate, date } = context.req.param()
   const locale = context.req.query('locale')
