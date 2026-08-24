@@ -14,4 +14,9 @@ const App = () => {
 }
 
 const root = document.getElementById('app')
-root && render(<App />, root)
+
+if (!root) {
+  throw new Error('Missing #app mount point')
+}
+
+render(<App />, root)
