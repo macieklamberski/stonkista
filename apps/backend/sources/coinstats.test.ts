@@ -39,28 +39,46 @@ describe('normalizeName', () => {
 
 describe('findCoin', () => {
   it('should return the only coin matching a unique symbol', () => {
-    expect(findCoin(coins, 'BTC')?.id).toBe('bitcoin')
+    const match = findCoin(coins, 'BTC')
+    const expected = 'bitcoin'
+
+    expect(match?.id).toBe(expected)
   })
 
   it('should match symbols case-insensitively', () => {
-    expect(findCoin(coins, 'btc')?.id).toBe('bitcoin')
+    const match = findCoin(coins, 'btc')
+    const expected = 'bitcoin'
+
+    expect(match?.id).toBe(expected)
   })
 
   it('should resolve a colliding symbol by highest market cap', () => {
-    expect(findCoin(coins, 'STRX')?.id).toBe('staked-trx')
+    const match = findCoin(coins, 'STRX')
+    const expected = 'staked-trx'
+
+    expect(match?.id).toBe(expected)
   })
 
   it('should prefer a name match over market cap when the symbol collides', () => {
-    expect(findCoin(coins, 'STRX', 'Storex')?.id).toBe('storex')
+    const match = findCoin(coins, 'STRX', 'Storex')
+    const expected = 'storex'
+
+    expect(match?.id).toBe(expected)
   })
 
   it('should find a coin by name when the symbol does not match', () => {
-    expect(findCoin(coins, 'SMURFCATETH', 'Real Smurf Cat')?.id).toBe('real-smurf-cat')
+    const match = findCoin(coins, 'SMURFCATETH', 'Real Smurf Cat')
+    const expected = 'real-smurf-cat'
+
+    expect(match?.id).toBe(expected)
   })
 
   it('should not cross-match distinct non-latin names', () => {
-    expect(findCoin(coins, 'UNKNOWN', '哈基米')?.id).toBe('hajimi-token')
-    expect(findCoin(coins, 'UNKNOWN', '币安人生')?.id).toBe('binance-life-token')
+    const hajimiMatch = findCoin(coins, 'UNKNOWN', '哈基米')
+    const binanceLifeMatch = findCoin(coins, 'UNKNOWN', '币安人生')
+
+    expect(hajimiMatch?.id).toBe('hajimi-token')
+    expect(binanceLifeMatch?.id).toBe('binance-life-token')
   })
 
   it('should ignore names too short to be meaningful', () => {
@@ -73,7 +91,10 @@ describe('findCoin', () => {
   })
 
   it('should rank coins without a rank last', () => {
-    const unranked = [coin('a', 'DUP', 'A'), coin('b', 'DUP', 'B', 500)]
-    expect(findCoin(unranked, 'DUP')?.id).toBe('b')
+    const value = [coin('a', 'DUP', 'A'), coin('b', 'DUP', 'B', 500)]
+    const expected = 'b'
+    const match = findCoin(value, 'DUP')
+
+    expect(match?.id).toBe(expected)
   })
 })
