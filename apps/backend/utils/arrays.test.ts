@@ -35,14 +35,14 @@ describe('chunk', () => {
   })
 
   it('should return empty array for empty input', () => {
-    expect(chunk([], 3)).toEqual([])
+    expect(chunk([], 3)).toHaveLength(0)
   })
 
   it('should return empty array for size of zero', () => {
-    expect(chunk([1, 2, 3], 0)).toEqual([])
+    expect(chunk([1, 2, 3], 0)).toHaveLength(0)
   })
 
   it('should return empty array for negative size', () => {
-    expect(chunk([1, 2, 3], -1)).toEqual([])
+    expect(chunk([1, 2, 3], -1)).toHaveLength(0)
   })
 })
