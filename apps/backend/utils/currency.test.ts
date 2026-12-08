@@ -329,7 +329,7 @@ describe('convertPrices', () => {
   })
 
   it('should return empty array for empty input', async () => {
-    expect(await convertPrices([], 'USD', 'PLN')).toEqual([])
+    expect(await convertPrices([], 'USD', 'PLN')).toHaveLength(0)
   })
 
   it('should convert single entry', async () => {
