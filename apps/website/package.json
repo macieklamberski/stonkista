@@ -8,12 +8,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "preact": "^11.1.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "preact": "^11.3.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "vite": "^8.3.5"
+    "vite": "^8.4.2"
   }
 }
